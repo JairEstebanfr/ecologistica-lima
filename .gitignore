@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / frontend
+node_modules/
+frontend/dist/
+
+# Entorno y secretos (OWASP: nunca subir credenciales)
+.env
+backend/.venv/
