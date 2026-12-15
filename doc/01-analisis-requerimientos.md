@@ -1,4 +1,4 @@
-﻿# Documento de Análisis de Requerimientos
+# Documento de Análisis de Requerimientos
 ## EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.
 
 - **Autor:** Jair Esteban Felix Romero – Universidad Continental
