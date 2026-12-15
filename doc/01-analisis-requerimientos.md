@@ -178,3 +178,15 @@ Desarrollo del MVP dentro de la ventana de evaluación de 270 minutos, en fases 
 | Datos de prueba poco realistas | Media | Medio | Coordenadas aproximadas por distrito, documentadas como supuesto |
 | Tiempo insuficiente | Media | Alto | Recorte documentado de RF-08 y RF-09 |
 | Inconsistencias en normativa o datos de la consigna | Media | Bajo | Parámetros configurables y notas en el documento |
+
+## 12. Supuestos del motor de optimización
+
+- **Costo fijo por vehículo usado:** S/ 57.69 por día (sueldo de S/ 1,500 mensuales entre 26 días laborables, según RES-01). Incentiva usar menos vehículos.
+- **Costo sombra del CO2:** S/ 0.15 por kg, un supuesto para que el algoritmo prefiera rutas y vehículos con menos emisiones. No se suma al costo operativo reportado.
+- **Penalidad por tardanza:** S/ 1.50 por minuto, multiplicada por 3 (express), 1 (estándar) o 0.5 (económico).
+- **Jornada:** máximo 8 h por conductor, con descanso de 1 h tras 4 h de conducción continua y regreso al depósito antes de las 22:00.
+- **Salida diferida:** cada conductor sale del depósito justo a tiempo para su primera entrega (no antes de las 06:00).
+- **Zonas de riesgo:** tres zonas de ejemplo definidas por el equipo (no son datos oficiales de la PNP). Se penaliza el tramo cuya mitad cae dentro de la zona.
+- **Ruta secuencial (línea base):** pedidos atendidos en orden de registro, sin optimizar. El ahorro del dashboard se calcula contra esa línea base, y el ahorro en soles se reporta solo sobre combustible y mantenimiento (las penalidades evitadas se muestran aparte).
+- **Combustible de la moto:** se valora al precio del diésel por simplicidad. Es una moto entre 15 vehículos, con impacto despreciable.
+- **Almacenamiento de planes:** rutas y paradas se guardan como JSON dentro de la tabla `plan_ruta`, una simplificación del MVP respecto al diseño relacional de rutas y paradas.

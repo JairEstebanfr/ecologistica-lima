@@ -36,3 +36,32 @@ DEPOSITO = {"nombre": "Depósito DistriRápido (SJL)", "lat": -11.9890, "lon": -
 # Caja geográfica aproximada de Lima Metropolitana (validación de coordenadas)
 LIMA_LAT_MIN, LIMA_LAT_MAX = -12.50, -11.70
 LIMA_LON_MIN, LIMA_LON_MAX = -77.20, -76.70
+# --- Motor de optimización (Fase 4) ---
+OPT_TIEMPO_MAX_S = 30
+OPT_POBLACION = 60
+HORA_SALIDA_MIN = 6 * 60
+HORA_CIERRE_MIN = 22 * 60
+SUELDO_CONDUCTOR_MES = 1500.0
+DIAS_LABORABLES_MES = 26
+COSTO_FIJO_VEHICULO_DIA = SUELDO_CONDUCTOR_MES / DIAS_LABORABLES_MES
+PRECIO_SOMBRA_CO2_KG = 0.15
+PENALIDAD_TARDANZA_MIN = 1.5
+PESO_PRIORIDAD = {"express": 3.0, "estandar": 1.0, "economico": 0.5}
+PENALIDAD_EXCESO_KG = 25.0
+PENALIDAD_EXCESO_TIEMPO_MIN = 5.0
+PENALIDAD_CENTRO_HISTORICO = 500.0
+TOLERANCIA_CORTE_MIN = 15
+JORNADA_MAX_MIN = 8 * 60
+CONDUCCION_CONTINUA_MAX_MIN = 4 * 60
+DESCANSO_MIN = 60
+FRANJAS_TRAFICO = [
+    (5 * 60, 7 * 60, 1.0), (7 * 60, 9 * 60, 1.8), (9 * 60, 17 * 60, 1.2),
+    (17 * 60, 20 * 60, 1.9), (20 * 60, 22 * 60, 1.0),
+]
+RESTRICCION_PLACA = {0: (1, 2), 1: (3, 4), 2: (5, 6), 3: (7, 8), 4: (9, 0)}
+ZONAS_RIESGO = [
+    {"nombre": "Ciudad Satélite (Santa Anita)", "lat": -12.0450, "lon": -76.9680, "radio_m": 700, "penalizacion": 20.0},
+    {"nombre": "Laderas altas de SJL (cerros)", "lat": -11.9550, "lon": -76.9900, "radio_m": 900, "penalizacion": 20.0},
+    {"nombre": "Zona industrial de Ate (nocturna)", "lat": -12.0300, "lon": -76.9350, "radio_m": 600, "penalizacion": 15.0},
+]
+CENTRO_HISTORICO = {"lat_min": -12.0700, "lat_max": -12.0400, "lon_min": -77.0550, "lon_max": -77.0200}

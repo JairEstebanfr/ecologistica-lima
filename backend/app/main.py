@@ -1,4 +1,4 @@
-﻿"""Punto de entrada de la API EcoLogística Lima (FastAPI)."""
+"""Punto de entrada de la API EcoLogística Lima (FastAPI)."""
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import models  # noqa: F401  (registra las tablas en Base)
 from app.database import Base, engine
-from app.routers import pedidos, vehiculos
+from app.routers import optimizacion, pedidos, vehiculos
 
 
 @asynccontextmanager
@@ -19,7 +19,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="EcoLogística Lima API",
     description="Optimizador de rutas sostenibles (VRPTW / Green VRP) para DistriRápido S.A.C.",
-    version="0.2.0",
+    version="0.3.0",
     lifespan=lifespan,
 )
 
@@ -34,6 +34,7 @@ app.add_middleware(
 
 app.include_router(vehiculos.router)
 app.include_router(pedidos.router)
+app.include_router(optimizacion.router)
 
 
 @app.get("/api/salud", tags=["Sistema"])
