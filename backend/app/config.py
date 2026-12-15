@@ -65,3 +65,15 @@ ZONAS_RIESGO = [
     {"nombre": "Zona industrial de Ate (nocturna)", "lat": -12.0300, "lon": -76.9350, "radio_m": 600, "penalizacion": 15.0},
 ]
 CENTRO_HISTORICO = {"lat_min": -12.0700, "lat_max": -12.0400, "lon_min": -77.0550, "lon_max": -77.0200}
+
+
+
+# --- Reporte de sostenibilidad (Fase 6, RF-06 / RES-01 / RES-02) ---
+# Supuestos documentados: ver doc/01-analisis-requerimientos.md (sección de supuestos)
+DIAS_LABORABLES_ANIO = DIAS_LABORABLES_MES * 12
+DEPRECIACION_ANUAL = 0.20                      # RES-01: 20 % anual
+VALOR_VEHICULO = {"camioneta": 60000.0, "furgon": 90000.0, "moto": 8000.0}   # S/ (supuesto de mercado)
+SEGURO_ANUAL_PCT_VALOR = 0.04                  # SOAT + seguro vehicular ~ 4 % del valor al año (supuesto)
+PRECIO_CREDITO_CARBONO_TON = 55.0              # S/ por tonelada de CO2 (~USD 15, mercado voluntario)
+LINEA_BASE_CO2_TON_MES = 3.5                   # dato de la consigna: flota actual
+META_CERO_NETO_ANIOS = 3                       # RES-02

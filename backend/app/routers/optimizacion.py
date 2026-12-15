@@ -2,7 +2,7 @@
 from datetime import date, datetime, time
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -11,6 +11,7 @@ from app import config as cfg
 from app.database import get_db
 from app.models import PlanRuta
 from app.services.optimizacion import ErrorOptimizacion, generar_plan
+from app.services.reporte import generar_pdf
 
 router = APIRouter(prefix="/api", tags=["Optimización (RF-03)"])
 
@@ -63,3 +64,16 @@ def obtener_plan(plan_id: int, db: Session = Depends(get_db)):
     if plan is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Plan no encontrado")
     return plan
+
+
+@router.get("/planes/{plan_id}/reporte.pdf", response_class=Response)
+def reporte_pdf(plan_id: int, db: Session = Depends(get_db)):
+    """Reporte de sostenibilidad en PDF (RF-06) del plan indicado."""
+    plan = db.get(PlanRuta, plan_id)
+    if plan is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Plan no encontrado")
+    return Response(
+        content=generar_pdf(plan),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="reporte-sostenibilidad-plan-{plan_id}.pdf"'},
+    )
